@@ -1,23 +1,31 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 'use client';
 import type { PaperProps } from '@mantine/core';
-import { Box, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Box, Button, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { IconMap } from '@tabler/icons-react';
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import AmplopDigital from '../component/atm';
 
 const MotionPaper = motion(Paper as React.ComponentType<PaperProps>);
 
 export default function Tanggal() {
-  const [timeLeft, setTimeLeft] = useState({ 
-    days: 0, 
-    hours: 0, 
-    minutes: 0, 
-    seconds: 0 
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0
   });
 
   const [isVisible, setIsVisible] = useState(false);
 
   const targetDate = new Date('2025-11-13T10:00:00');
+
+  const handleClick = () => {
+    // Ganti URL di bawah dengan link lokasi sebenarnya
+    const mapsUrl = 'https://maps.app.goo.gl/fAssCJuEdYWGGqvQ9'; // contoh: Denpasar, Bali
+    window.open(mapsUrl, '_blank'); // buka di tab baru
+  };
 
   useEffect(() => {
     // ⏳ Animasi baru aktif setelah halaman selesai render di client
@@ -55,7 +63,7 @@ export default function Tanggal() {
 
   return (
     <Box
-      py={80}
+      pt={80}
       style={{
         backgroundColor: '#f9f5f0',
         minHeight: '100vh',
@@ -173,6 +181,15 @@ export default function Tanggal() {
               Tempat : Dusun Krajan, Desa Tamansuruh, Kec. Glagah, Kab. Banyuwangi
             </Text>
           </MotionPaper>
+
+          <motion.div>
+            <Box pb={20}>
+              <Button bg={"brown"} leftSection={<IconMap size={20} />} onClick={handleClick}>
+                Lihat Lokasi
+              </Button>
+            </Box>
+          </motion.div>
+          <AmplopDigital />
         </Stack>
       </Stack>
     </Box>

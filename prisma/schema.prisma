@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Home{
+  id        String   @id @default(cuid())
+  name      String
+  date      DateTime
+  image String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Profile{
+  id        String   @id @default(cuid())
+  namaPria  String
+  posisiPria String
+  namaWanita String
+  posisiWanita String
+  cerita String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Tanggal {
+  id        String   @id @default(cuid())
+  acara String
+  tanggal DateTime
+  lokasi String
+  gmaps String
+  jam String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Amplop{
+  id        String   @id @default(cuid())
+  nama String
+  atm String
+  nomor String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Kehadiran{
+  id        String   @id @default(cuid())
+  nama String
+  pesan String
+  kehadiran StatusKehadiran 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum StatusKehadiran {
+  HADIR
+  TIDAK_HADIR
+}
+

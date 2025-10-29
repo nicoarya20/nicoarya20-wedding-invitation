@@ -11,9 +11,11 @@
   "dependencies": {
     "@mantine/core": "^8.3.5",
     "@mantine/hooks": "^8.3.5",
+    "@prisma/client": "^6.18.0",
     "@tabler/icons-react": "^3.35.0",
     "framer-motion": "^12.23.24",
     "next": "16.0.0",
+    "prisma": "^6.18.0",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
