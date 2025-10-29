@@ -48,7 +48,7 @@ export default function MusicPlayer() {
           variant="filled"
           color="brown"
           style={{
-            background: isPlaying ? '#8b4513' : '#b08968',
+            background: isPlaying ? 'brown' : '#b08968',
           }}
         >
          {isPlaying ? <IconMusic size={18} /> : <IconMusicOff size={24} />}

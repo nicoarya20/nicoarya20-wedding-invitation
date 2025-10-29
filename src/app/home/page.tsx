@@ -1,12 +1,20 @@
 'use client';
-import { BackgroundImage, Box, Button, Stack, Text, Title, Container } from '@mantine/core';
+import { BackgroundImage, Box, Button, Stack, Text, Title } from '@mantine/core';
 import { motion } from 'framer-motion';
 import MusicPlayer from '../component/musik';
-import Profile from '../profile/page';
 import NavbarBottom from '../component/navbar';
+import Gallery from '../gallery/page';
+import Kehadiran from '../kehadiran/page';
+import Profile from '../profile/page';
 import Tanggal from '../tanggal/page';
 
 export default function Home() {
+  const handleNavigate = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
   return (
     <Box>
       {/* HOME SECTION */}
@@ -72,7 +80,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.9, duration: 1, ease: 'easeOut' }}
             >
-              <Button color="brown" radius="xl" style={{ backgroundColor: '#8b4513' }}>
+              <Button onClick={() => handleNavigate('tanggal')} color="brown" radius="xl" style={{ backgroundColor: 'brown' }}>
                 Save The Date
               </Button>
             </motion.div>
@@ -91,20 +99,15 @@ export default function Home() {
         <Tanggal/>
       </Box>
 
-      {/* GALLERY SECTION */}
-      <Box id="gallery" py={80} style={{ backgroundColor: '#f9f5f0' }}>
-        <Container>
-          <Title order={2} ta="center" mb={40} c="brown">Our Gallery</Title>
-          {/* Add your gallery content here */}
-        </Container>
-      </Box>
 
       {/* INFO SECTION */}
-      <Box id="info" py={80}>
-        <Container>
-          <Title order={2} ta="center" mb={40} c="brown">Event Information</Title>
-          {/* Add your info content here */}
-        </Container>
+      <Box id="info">
+       <Kehadiran/>
+      </Box>
+
+      {/* GALLERY SECTION */}
+      <Box id="gallery" style={{ backgroundColor: '#faece2' }}>
+        <Gallery/>
       </Box>
 
       <NavbarBottom />

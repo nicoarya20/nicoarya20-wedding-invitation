@@ -1,5 +1,5 @@
 'use client';
-import { Box, Image, Paper, Stack, Text } from '@mantine/core';
+import { Box, Card, Image, Paper, Stack, Text } from '@mantine/core';
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
@@ -111,6 +111,31 @@ export default function Profile() {
           <Text ta={"center"} fz={"xs"} c="brown" pb={20}>
             Putri Pertama dari Bapak Robert & Ibu Sarah
           </Text>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 2.1, duration: 0.8 }}
+        >
+          <Box px={25} pb={120}> <Stack gap={"xs"}>
+            <Card withBorder style={{ borderColor: "#8b4513", borderWidth: 2 }} bg={"brown"} radius={"lg"}>
+              <Stack gap={"xs"}>
+                <Text fw={"bold"} ta={"center"} fz={"sm"} c="white">
+                  Perjalanan Cerita Kami
+                </Text>
+              </Stack>
+            </Card>
+            <Paper radius="md" bg="white" withBorder style={{ borderColor: "#8b4513", borderWidth: 2 }}>
+              <Image h={"auto"} radius={"lg"} src={"testcouple.png"} alt="testcouple" />
+            </Paper>
+            <Text ta={"center"} fz={"xs"} c="brown">
+              Bertemu 23 Februari 2020
+              LDR Indonesia-Arab Saudy 5 tahun
+              Akad 28 September 2025
+              Resepsi 12-13 November 2025
+            </Text>
+          </Stack>
+          </Box>
         </motion.div>
       </Stack>
     </Box>

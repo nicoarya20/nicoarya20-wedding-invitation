@@ -53,8 +53,8 @@ export default function NavbarBottom() {
     { icon: <IconHome size={20} />, label: "Home", href: "home" },
     { icon: <IconHeart size={20} />, label: "Love", href: "profile" },
     { icon: <IconCalendar size={20} />, label: "Tanggal", href: "tanggal" },
-    { icon: <IconPhoto size={20} />, label: "Gallery", href: "gallery" },
     { icon: <IconInfoCircle size={20} />, label: "Info", href: "info" },
+    { icon: <IconPhoto size={20} />, label: "Gallery", href: "gallery" },
   ];
 
   return (
@@ -64,6 +64,7 @@ export default function NavbarBottom() {
       transition={{ duration: 0.8, ease: "easeOut" }}
       style={{
         position: "fixed",
+        left: "0",
         bottom: 20,
         transform: "translateX(-50%)",
         zIndex: 100,
