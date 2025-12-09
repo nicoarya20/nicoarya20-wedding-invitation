@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+// src/app/layout.tsx ✅ (tanpa 'use client')
 import {
   Box,
   ColorSchemeScript,
@@ -8,11 +8,11 @@ import {
 import '@mantine/core/styles.css';
 
 export const metadata = {
-  title: 'Mantine Next.js template',
-  description: 'I am using Mantine with Next.js!',
+  title: 'Undangan Pernikahan',
+  description: 'Undangan digital John & Jane',
 };
 
-export default function RootLayout({ children }: { children: any }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" {...mantineHtmlProps}>
       <head>
@@ -23,7 +23,6 @@ export default function RootLayout({ children }: { children: any }) {
           content="minimum-scale=1, initial-scale=1, width=device-width, user-scalable=no"
         />
       </head>
-
       <body
         style={{
           margin: 0,
@@ -39,7 +38,7 @@ export default function RootLayout({ children }: { children: any }) {
             style={{
               position: 'relative',
               width: '100%',
-              maxWidth: 400, // Ukuran fix seperti HP
+              maxWidth: 'min(100%, 400px)',
               height: '100vh',
               backgroundColor: '#111',
               boxShadow: '0 0 30px rgba(0,0,0,0.4)',
