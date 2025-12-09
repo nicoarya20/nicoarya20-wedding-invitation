@@ -8,53 +8,54 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-model Home{
+model Home {
   id        String   @id @default(cuid())
   name      String
-  date      DateTime
-  image String?
+  date      String
+  image     FileStorage? @relation(fields: [imageId], references: [id])
+  imageId   String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-model Profile{
-  id        String   @id @default(cuid())
-  namaPria  String
-  posisiPria String
-  namaWanita String
+model Profile {
+  id           String   @id @default(cuid())
+  namaPria     String
+  posisiPria   String
+  namaWanita   String
   posisiWanita String
-  cerita String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  cerita       String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
 
 model Tanggal {
   id        String   @id @default(cuid())
-  acara String
-  tanggal DateTime
-  lokasi String
-  gmaps String
-  jam String
+  acara     String
+  tanggal   String
+  lokasi    String
+  gmaps     String
+  jam       String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-model Amplop{
+model Amplop {
   id        String   @id @default(cuid())
-  nama String
-  atm String
-  nomor String
+  nama      String
+  atm       String
+  nomor     String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-model Kehadiran{
-  id        String   @id @default(cuid())
-  nama String
-  pesan String
-  kehadiran StatusKehadiran 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model Kehadiran {
+  id        String          @id @default(cuid())
+  nama      String
+  pesan     String
+  kehadiran StatusKehadiran
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
 }
 
 enum StatusKehadiran {
@@ -62,3 +63,18 @@ enum StatusKehadiran {
   TIDAK_HADIR
 }
 
+model FileStorage {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  realName  String
+  path      String
+  mimeType  String
+  category  String
+  link      String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  isActive  Boolean   @default(true)
+
+  Home Home[]
+}

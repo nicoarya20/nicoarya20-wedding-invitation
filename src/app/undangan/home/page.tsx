@@ -89,31 +89,33 @@ export default function Home() {
       </Box>
 
       {/* PROFILE SECTION */}
-      <Box id="profile"  style={{ backgroundColor: '#f9f5f0', minHeight: '100vh' }}>
+      <Box id="profile" style={{ backgroundColor: '#f9f5f0', minHeight: '100vh' }}>
         <Profile />
       </Box>
 
 
       {/* DATE SECTION */}
       <Box id="tanggal">
-        <Tanggal/>
+        <Tanggal />
       </Box>
 
 
       {/* INFO SECTION */}
       <Box id="info">
-       <Kehadiran/>
+        <Kehadiran />
       </Box>
 
       {/* GALLERY SECTION */}
       <Box id="gallery" style={{ backgroundColor: '#faece2' }}>
-        <Gallery/>
+        <Gallery />
       </Box>
 
       <NavbarBottom />
 
       {/* Music Player */}
-      <MusicPlayer />
+      <Box>
+        <MusicPlayer />
+      </Box>
     </Box>
   );
 }

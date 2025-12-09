@@ -3,13 +3,23 @@ import { BackgroundImage, Box, Button, Stack, Text } from '@mantine/core';
 import { IconMail } from '@tabler/icons-react';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
+import { globalAudio } from '../../../lib/audio';
+
 
 export default function Splash() {
   const router = useRouter();
 
   const handleOpenInvitation = () => {
     localStorage.setItem('wedding_opened', 'true');
-    router.push('/home');
+
+    // 🔊 PUTAR MUSIK DI SINI — ini diizinkan karena dalam event handler
+    if (globalAudio) {
+      globalAudio
+        .play()
+        .catch(e => console.warn('Autoplay gagal:', e));
+    }
+
+    router.push('/undangan/home');
   };
 
   return (

@@ -126,7 +126,7 @@ export default function Profile() {
               </Stack>
             </Card>
             <Paper radius="md" bg="white" withBorder style={{ borderColor: "#8b4513", borderWidth: 2 }}>
-              <Image h={"auto"} radius={"lg"} src={"testcouple.png"} alt="testcouple" />
+              <Image h={"auto"} radius={"lg"} src={"testcouple1.png"} alt="testcouple" />
             </Paper>
             <Text ta={"center"} fz={"xs"} c="brown">
               Bertemu 23 Februari 2020
