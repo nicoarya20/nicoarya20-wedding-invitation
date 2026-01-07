@@ -1,11 +1,6 @@
-import { Box } from "@mantine/core";
-import Splash from "./undangan/splash/page";
-
+// src/app/page.tsx ✅
+import { redirect } from "next/navigation";
 
 export default function Page() {
-  return (
-    <Box>
-      <Splash/>
-    </Box>
-  );
+  redirect("/undangan");
 }

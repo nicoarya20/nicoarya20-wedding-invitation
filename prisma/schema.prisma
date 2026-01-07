@@ -50,12 +50,19 @@ model Amplop {
 }
 
 model Kehadiran {
-  id        String          @id @default(cuid())
+  id        String   @id @default(cuid())
   nama      String
   pesan     String
-  kehadiran StatusKehadiran
-  createdAt DateTime        @default(now())
-  updatedAt DateTime        @updatedAt
+  kehadiran StatusKehadiran?
+
+  parentId  String?
+  parent    Kehadiran? @relation("Reply", fields: [parentId], references: [id])
+  replies   Kehadiran[] @relation("Reply")
+
+  isAdmin   Boolean  @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 enum StatusKehadiran {
