@@ -3,7 +3,6 @@ import { AppShell, AppShellHeader, AppShellNavbar, Burger, Group, Image, NavLink
 import { useDisclosure } from '@mantine/hooks';
 import _ from "lodash";
 import { useSelectedLayoutSegments } from 'next/navigation';
-import colors from './lib/colors';
 import navBar from './lib/list_PageAdmin';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -13,36 +12,35 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <AppShell
       header={{ height: 60 }}
-      navbar={{ width: 300, breakpoint: 'sm', collapsed: { mobile: !opened } }}
+      navbar={{ width: 250, breakpoint: 'sm', collapsed: { mobile: !opened } }}
       padding="md"
-      bg={colors['Cream White']}
-
     >
-      <AppShellHeader
-        bg={colors['Cream White']}
-        style={{
-          padding: '0 16px'
-        }}
-        px={{ base: 'sm', sm: 'md' }}
-        py={{ base: 'xs', sm: 'sm' }}
-      >
-        <Group h="100%" px="md">
+      <AppShellHeader>
+        <Group h="100%" px="md" gap={10}>
           <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
-          <Group>
+          <Group gap={3}>
             <Image src={"/logo.png"} alt='' w={50} h={50} />
-            <Title order={4} c={colors['Deep Brown']}>Admin Web Wedding</Title>
+            <Title order={4}>Admin Web Wedding</Title>
           </Group>
         </Group>
       </AppShellHeader>
-      <AppShellNavbar p={{ base: 'xs', sm: 'sm' }} bg={colors['Cream White']}>
+      <AppShellNavbar p="md">
         {navBar.map((item) => {
           const isParentActive = segments.includes(_.lowerCase(item.label));
           return (
-            <NavLink c={isParentActive ? colors['Deep Brown'] : colors['Deep Brown']} key={item.id} leftSection={item.icon} href={item.href} label={item.label} bg={isParentActive ? colors['Soft Beige'] :  colors['Cream White']} variant="light" />
+            <NavLink 
+            key={item.id} 
+            leftSection={item.icon} 
+            href={item.href} 
+            label={item.label} 
+            c={isParentActive ? "black" : "#838383FF"}
+            bg={isParentActive ? "#D7DEE9FF" :  "white"} 
+            style={{cursor: "pointer"}}
+            />
           )
         })}
       </AppShellNavbar>
-      <AppShell.Main bg={colors['Cream White']}>
+      <AppShell.Main>
         {children}
       </AppShell.Main>
     </AppShell>
